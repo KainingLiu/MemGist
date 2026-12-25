@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163566'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,8 +22,10 @@
         <a href="#architecture">Architecture</a>
         <a href="#training">Training</a>
         <a href="#results">Main Results</a>
+        <a href="#analysis">Analysis</a>
         <a href="#efficiency">Efficiency</a>
         <a href="#bibtex">BibTeX</a>
+        <a href="https://github.com/KainingLiu/MemGist" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -65,15 +68,26 @@
           <span><sup>*</sup>Equal contribution</span>
           <span><sup>&dagger;</sup>Corresponding authors</span>
         </p>
+        <p class="paper-correspondence">
+          Correspondence: <a href="mailto:wenjiewang96@gmail.com">wenjiewang96@gmail.com</a>, <a href="mailto:sunhaodai@ruc.edu.cn">sunhaodai@ruc.edu.cn</a>, <a href="mailto:xiangnanhe@gmail.com">xiangnanhe@gmail.com</a>
+        </p>
 
         <div class="action-links">
-          <a class="btn btn-primary" href="#architecture">
+          <a class="btn btn-primary" href="https://github.com/KainingLiu/MemGist" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="#architecture">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11Zm1.5 0v11h9v-11h-9ZM5 5h6v1.2H5V5Zm0 2.6h6v1.2H5V7.6Zm0 2.6h4v1.2H5v-1.2Z"/></svg>
             Architecture
           </a>
           <a class="btn" href="#results">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 13.5V12h12v1.5H2ZM3 10.5V6h2v4.5H3Zm4 0V3h2v7.5H7Zm4 0V5h2v5.5h-2Z"/></svg>
             Main Results
+          </a>
+          <a class="btn" href="#analysis">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85Zm-5.242.656a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></svg>
+            Analysis
           </a>
           <a class="btn" href="#efficiency">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8.75-3.5v3.25l2.5 1.5-.75 1.25L7.25 8.5V4.5h1.5Z"/></svg>
@@ -89,7 +103,7 @@
         <figure class="paper-figure teaser-figure">
           <img src="assets/fig1_teaser.png" alt="Motivation, performance, and efficiency overview of MemGist" data-zoomable />
           <figcaption>
-            <strong>Figure 1.</strong> <strong>Left:</strong> Motivation of MemGist. Inspired by human memory, MemGist integrates memory operations into the LLM's native computation, combining compact latent representations with verbatim text while autonomously deciding what to store, when to recall latent memories, and when to retrieve verbatim details. <strong>Right:</strong> Performance and efficiency overview across five memory benchmarks and 128K-context inference.
+            <strong>Figure 1.</strong> <strong>Left:</strong> Motivation of MemGist. MemGist integrates memory operations into the LLM's native computation. Inspired by human memory, MemGist combines compact latent representations with verbatim text to balance efficiency and fidelity, while enabling the model to autonomously decide what to store, when to recall, and when to retrieve verbatim details. <strong>Right:</strong> Performance and efficiency. MemGist outperforms existing native memory baselines and matches full-context accuracy with lower latency and faster decoding.
           </figcaption>
         </figure>
       </div>
@@ -101,10 +115,10 @@
         <h2 class="section-heading">Abstract</h2>
         <div class="abstract-card">
           <p>
-            The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Existing native memory architectures integrate memory operations into the LLM's own computation, yet often suffer from <strong>information loss</strong> due to latent compression and <strong>limited adaptability</strong> due to predefined memory management strategies.
+            The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from <strong>information loss</strong> due to latent compression and <strong>limited adaptability</strong> due to predefined memory management strategies.
           </p>
           <p>
-            We propose <strong>MemGist</strong>, a native memory architecture featuring <strong>hybrid memory representations</strong> and <strong>autonomous memory management</strong>. MemGist compresses historical information into the hidden states of selected <span class="tok tok-store">&lt;store&gt;</span> tokens while retaining the corresponding verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens (<span class="tok tok-store">&lt;store&gt;</span>, <span class="tok tok-recall">&lt;recall&gt;</span>, and <span class="tok tok-verbatim">&lt;recall&gt;{...}</span>), MemGist autonomously decides what to retain, when to recall latent memories, and when to retrieve verbatim details. Trained via three stages of progressive supervised fine-tuning followed by cost-aware reinforcement learning, MemGist outperforms existing native memory architectures across five benchmarks, matches the full-context baseline, and achieves a <strong>3.67&times; decoding speedup</strong> at 128K context.
+            To address these challenges, we propose <strong>MemGist</strong>, a native memory architecture featuring <strong>hybrid memory representations</strong> and <strong>autonomous memory management</strong>. MemGist encodes historical information into <strong>contextualized hidden states</strong> of selected memory tokens (<span class="tok tok-store">&lt;store&gt;</span>) that serve both as compact working representations and as <strong>native indices</strong> for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens (<span class="tok tok-store">&lt;store&gt;</span>, <span class="tok tok-recall">&lt;recall&gt;</span>, and <span class="tok tok-verbatim">&lt;recall&gt;{...}</span>), MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning followed by cost-aware reinforcement learning, MemGist outperforms other native memory architectures across five benchmarks, matches the full-context baseline, achieves a <strong>3.67&times; decoding speedup</strong> at 128K context, and exhibits <strong>strong contextualized recall</strong> capabilities.
           </p>
         </div>
 
@@ -139,13 +153,13 @@
         <div class="section-kicker">Architecture</div>
         <h2 class="section-heading">The MemGist Architecture</h2>
         <p class="section-lead">
-          MemGist embeds memory storage, latent recall, and verbatim retrieval directly into the LLM's native forward computation without auxiliary encoders or external retrieval models. Implemented on Qwen3.5-4B, MemGist reads and writes memory at the 8th, 16th, and 24th full-attention layers.
+          MemGist embeds memory storage, latent recall, and verbatim retrieval directly into the LLM's native forward computation without auxiliary encoders or external retrieval models. Implemented on Qwen3.5-4B, MemGist places memory at <strong>Layers 7, 15, and 23</strong> (0-indexed; the 8th, 16th, and 24th full-attention layers) to capture complementary levels of abstraction.
         </p>
 
         <figure class="paper-figure">
           <img src="assets/fig2_architecture.png" alt="Overview of the MemGist architecture" data-zoomable />
           <figcaption>
-            <strong>Figure 2. Overview of the MemGist architecture.</strong> During prefilling, MemGist autonomously determines which information to retain and stores hidden states of selected <span class="tok tok-store">&lt;store&gt;</span> tokens alongside their aligned text spans in the hybrid memory bank. During decoding, MemGist autonomously generates <span class="tok tok-recall">&lt;recall&gt;</span> tokens to load relevant latent representations into working memory for joint attention with the local KV cache, and actively triggers <span class="tok tok-verbatim">&lt;recall&gt;{...}</span> to retrieve verbatim text whenever finer details are needed.
+            <strong>Figure 2. Overview of the MemGist architecture.</strong> During prefilling, MemGist autonomously determines which information to retain through its native computation and stores the hidden states of selected <span class="tok tok-store">&lt;store&gt;</span> tokens alongside their corresponding text spans in the hybrid memory bank. During decoding, MemGist autonomously generates <span class="tok tok-recall">&lt;recall&gt;</span> tokens to retrieve relevant latent representations into working memory, whose projected keys and values are concatenated with the local KV cache for joint attention. When finer details are needed, MemGist can also actively retrieve the associated verbatim text to supplement its reasoning.
           </figcaption>
         </figure>
 
@@ -154,13 +168,13 @@
             <div class="card-step">1 &middot; Hybrid Memory Bank</div>
             <h3>Paired Latent &amp; Verbatim Storage</h3>
             <p>
-              At each sentence or paragraph boundary, a <span class="tok tok-store">&lt;store&gt;</span> token compresses preceding context into its hidden states at memory layers <span class="math"><i>L</i><sub>mem</sub></span>:
+              At each sentence or paragraph boundary, a <span class="tok tok-store">&lt;store&gt;</span> token compresses surrounding discourse into its hidden states at memory layers <span class="math"><i>L</i><sub>mem</sub></span>:
             </p>
             <div class="eq-box">
               <span class="math"><i>m</i><sub><i>i</i></sub> = (<i>h</i><sub><i>s<sub>i</sub></i></sub><sup>(<i>l</i>)</sup>)<sub><i>l</i> &isin; <i>L</i><sub>mem</sub></sub>, &nbsp; entry = (<i>m</i><sub><i>i</i></sub>, <i>u</i><sub><i>i</i></sub>)</span>
             </div>
             <p>
-              Compact latent vectors <span class="math"><i>m</i><sub><i>i</i></sub></span> stay on GPU for efficient attention, while aligned verbatim text spans <span class="math"><i>u</i><sub><i>i</i></sub></span> are stored off-GPU to preserve exact details.
+              Contextualized latent vectors <span class="math"><i>m</i><sub><i>i</i></sub></span> stay on GPU as both compact working representations and native indices, while aligned verbatim text spans <span class="math"><i>u</i><sub><i>i</i></sub></span> are stored off-GPU to preserve exact details.
             </p>
           </article>
 
@@ -168,13 +182,13 @@
             <div class="card-step">2 &middot; Adaptive Storage</div>
             <h3>Autonomous Filtering via the Native LM Head</h3>
             <p>
-              Histories are prefilled in bounded segments with <span class="tok tok-store">&lt;store&gt;</span> tokens masked from other tokens to preserve base encoding. The native LM head scores retention probability:
+              Histories are prefilled in bounded segments with <span class="tok tok-store">&lt;store&gt;</span> tokens masked from other tokens and original positional indices preserved. The native LM head scores retention probability:
             </p>
             <div class="eq-box">
               <span class="math"><i>p</i><sub><i>i</i></sub> = <i>p</i><sub>&theta;</sub>(<span class="tok tok-store">&lt;store&gt;</span> | <i>x</i><sub>&le; <i>s<sub>i</sub></i>&minus;1</sub>), &nbsp; <i>M</i> = {(<i>m</i><sub><i>i</i></sub>, <i>u</i><sub><i>i</i></sub>) | <i>p</i><sub><i>i</i></sub> &gt; &tau;}</span>
             </div>
             <p>
-              Entries above threshold <span class="math">&tau;</span> enter the bank <span class="math"><i>M</i></span>, and the historical KV cache is discarded.
+              Entries exceeding threshold <span class="math">&tau;</span> enter the bank <span class="math"><i>M</i></span>, after which the historical KV cache is discarded.
             </p>
           </article>
 
@@ -182,13 +196,13 @@
             <div class="card-step">3 &middot; Autonomous Latent Recall</div>
             <h3>Native Attention over Bank &amp; Working Memory</h3>
             <p>
-              Emitting <span class="tok tok-recall">&lt;recall&gt;</span> during decoding queries stored keys <span class="math"><i>K</i><sub><i>M</i></sub><sup>(<i>l</i>)</sup></span> via native projections <span class="math"><i>W</i><sub><i>Q</i></sub><sup>(<i>l</i>)</sup>, <i>W</i><sub><i>K</i></sub><sup>(<i>l</i>)</sup>, <i>W</i><sub><i>V</i></sub><sup>(<i>l</i>)</sup></span>, promoting top-<span class="math"><i>k</i><sub>la</sub></span> entries per layer into working memory <span class="math"><i>W</i></span>:
+              Emitting <span class="tok tok-recall">&lt;recall&gt;</span> during decoding queries stored keys <span class="math"><i>K</i><sub><i>M</i></sub><sup>(<i>l</i>)</sup></span> via native projections <span class="math"><i>W</i><sub><i>Q</i></sub><sup>(<i>l</i>)</sup>, <i>W</i><sub><i>K</i></sub><sup>(<i>l</i>)</sup>, <i>W</i><sub><i>V</i></sub><sup>(<i>l</i>)</sup></span>, promoting top-<span class="math"><i>k</i><sub>la</sub></span> new entries per layer into working memory <span class="math"><i>W</i></span>:
             </p>
             <div class="eq-box">
               <span class="math"><i>K&#771;</i><sub><i>t</i></sub><sup>(<i>l</i>)</sup> = [<i>K</i><sub>&le;<i>t</i></sub><sup>(<i>l</i>)</sup>; <i>K</i><sub><i>W</i></sub><sup>(<i>l</i>)</sup>], &nbsp; <i>V&#771;</i><sub><i>t</i></sub><sup>(<i>l</i>)</sup> = [<i>V</i><sub>&le;<i>t</i></sub><sup>(<i>l</i>)</sup>; <i>V</i><sub><i>W</i></sub><sup>(<i>l</i>)</sup>]</span>
             </div>
             <p>
-              Ordinary tokens jointly attend to the local KV cache and compact <span class="math"><i>W</i></span>, while <span class="tok tok-recall">&lt;recall&gt;</span> performs a soft read over the entire bank <span class="math"><i>M</i></span>.
+              Ordinary tokens jointly attend to the local KV cache and compact <span class="math"><i>W</i></span>, while each <span class="tok tok-recall">&lt;recall&gt;</span> token performs a soft read over the entire bank <span class="math"><i>M</i></span>.
             </p>
           </article>
 
@@ -196,13 +210,13 @@
             <div class="card-step">4 &middot; Verbatim Memory Recall</div>
             <h3>On-Demand Exact Text via Weighted RRF</h3>
             <p>
-              When exact names, dates, or quotes are needed, generating <span class="tok tok-verbatim">&lt;recall&gt;{...}</span> fuses rankings across the <span class="math"><i>R</i></span> most recent latent recalls and memory layers via weighted Reciprocal Rank Fusion:
+              When exact names, dates, or wording are needed, generating <span class="tok tok-verbatim">&lt;recall&gt;{...}</span> aggregates retrieval rankings across the <span class="math"><i>R</i></span> most recent latent recalls and memory layers via weighted Reciprocal Rank Fusion:
             </p>
             <div class="eq-box">
               <span class="math"><i>S</i>(<i>i</i>) = &Sigma;<sub><i>r</i>=1..<i>R</i></sub> &Sigma;<sub><i>l</i> &isin; <i>L</i><sub>mem</sub></sub> &gamma;<sup><i>r</i>&minus;1</sup> / (&kappa; + rank<sub><i>r</i></sub><sup>(<i>l</i>)</sup>(<i>i</i>))</span>
             </div>
             <p>
-              Top-<span class="math"><i>k</i><sub>ve</sub></span> verbatim text spans are inserted into the sequence and incrementally prefilled into the local KV cache.
+              Top-<span class="math"><i>k</i><sub>ve</sub></span> distinct verbatim spans are inserted into the decoding sequence and incrementally prefilled into the local KV cache.
             </p>
           </article>
         </div>
@@ -223,7 +237,7 @@
                 <td><strong>GPU Memory Storage</strong></td>
                 <td class="math-cell"><i>O</i>(<i>L T d</i>)</td>
                 <td class="math-cell"><strong><i>O</i>(<i>L<sub>m</sub></i> |<i>M</i>| <i>d</i>)</strong></td>
-                <td>Only selected latent states at <span class="math"><i>L<sub>m</sub></i> &lt; <i>L</i></span> memory layers (<span class="math">|<i>M</i>| &Lt; <i>T</i></span>); text stored off-GPU</td>
+                <td>Retains only selected latent states at <span class="math"><i>L<sub>m</sub></i> &lt; <i>L</i></span> memory layers (<span class="math">|<i>M</i>| &Lt; <i>T</i></span>); verbatim text lives off-GPU</td>
               </tr>
               <tr>
                 <td><strong>Prefill Attention</strong></td>
@@ -235,7 +249,7 @@
                 <td><strong>Per-Token Decoding</strong></td>
                 <td class="math-cell"><i>O</i>(<i>L T d</i>)</td>
                 <td class="math-cell"><strong><i>O</i>(<i>L<sub>m</sub></i> |<i>W</i>| <i>d</i>)</strong></td>
-                <td>Ordinary tokens attend only to compact <span class="math"><i>W</i></span>; bank <span class="math"><i>O</i>(<i>L<sub>m</sub></i>|<i>M</i>|<i>d</i>)</span> accessed only on <span class="tok tok-recall">&lt;recall&gt;</span></td>
+                <td>Ordinary tokens read only compact <span class="math"><i>W</i></span>; full bank <span class="math"><i>O</i>(<i>L<sub>m</sub></i>|<i>M</i>|<i>d</i>)</span> accessed only on <span class="tok tok-recall">&lt;recall&gt;</span></td>
               </tr>
             </tbody>
           </table>
@@ -247,9 +261,9 @@
     <section id="training" class="section section-tinted">
       <div class="container">
         <div class="section-kicker">Training Curriculum</div>
-        <h2 class="section-heading">Progressive Four-Stage Training</h2>
+        <h2 class="section-heading">Self-Guided Four-Stage Training</h2>
         <p class="section-lead">
-          MemGist requires no manual memory-level annotations. Instead, a four-stage curriculum derives storage, recall, and verbatim-lookup supervision directly from the model's own information gaps, followed by cost-aware reinforcement learning.
+          MemGist requires no manual memory-level annotations. A progressive four-stage curriculum derives storage, recall, and verbatim-lookup supervision directly from the model's own information gaps, followed by cost-aware reinforcement learning.
         </p>
 
         <div class="stages-grid">
@@ -264,22 +278,33 @@
             <div class="stage-num">Stage 2</div>
             <h3>Adaptive Memory Learning</h3>
             <p>
-              Adds Gumbel-Sigmoid storage gates with a one-sided budget penalty, soft-to-hard top-<span class="math"><i>k</i></span> recall annealing, and self-supervised <span class="tok tok-recall">&lt;recall&gt;</span> insertion from prediction uncertainty and memory deficit <span class="math">&Delta;&#8467;<sub><i>t</i></sub> = &#8467;<sub><i>t</i></sub><sup>WM</sup> &minus; &#8467;<sub><i>t</i></sub><sup>Full</sup></span>.
+              Adds Gumbel-Sigmoid storage gates with a one-sided budget penalty and logit regularization, soft-to-hard top-<span class="math"><i>k</i></span> annealing, and self-guided <span class="tok tok-recall">&lt;recall&gt;</span> insertion (first 20% prediction uncertainty, remaining 80% verified memory deficit <span class="math">&Delta;&#8467;<sub><i>t</i></sub> = &#8467;<sub><i>t</i></sub><sup>WM</sup> &minus; &#8467;<sub><i>t</i></sub><sup>Full</sup></span>).
             </p>
           </div>
           <div class="stage-card">
             <div class="stage-num">Stage 3</div>
             <h3>Hybrid Memory Learning</h3>
             <p>
-              Samples latent-only trajectories and uses a full-history teacher to identify exact-detail misses, execute verbatim retrieval at those steps, and construct revised SFT trajectories.
+              Samples latent-only trajectories and uses a full-history teacher to detect exact-detail misses, execute verbatim retrieval at those positions, and construct revised SFT trajectories.
             </p>
           </div>
           <div class="stage-card">
             <div class="stage-num">Stage 4</div>
             <h3>Autonomous Policy (RL)</h3>
             <p>
-              Optimizes memory utilization via GRPO with a cost-aware reward <span class="math"><i>R</i> = max(0, <i>R</i><sub>acc</sub> &minus; <i>C</i><sub>cost</sub>)</span> that penalizes verbatim lookups and excessive recalls while preserving accuracy.
+              Optimizes memory utilization via GRPO with a cost-aware reward <span class="math"><i>R</i> = max(0, <i>R</i><sub>acc</sub> &minus; <i>C</i><sub>cost</sub>)</span>, penalizing each verbatim lookup and excessive recalls/reasoning beyond budget.
             </p>
+          </div>
+        </div>
+
+        <div class="setup-strip">
+          <div>
+            <strong>Backbone &amp; Compute.</strong>
+            <code>Qwen3.5-4B</code> with memory at Layers 7, 15, and 23, trained on 64 &times; NVIDIA A100 GPUs.
+          </div>
+          <div>
+            <strong>Training Data Composition.</strong>
+            60% multi-turn &amp; multi-session dialogues (WildChat-4.8M, LMSYS-Chat-1M, ShareGPT, HiCUPID, MSC, LAPS, MediaSum, QMSum, StackExchange, Wikipedia Talk, Hacker News) and 40% long documents (Institutional Books 1.0, BookSum, NarrativeQA, FinePDFs, peS2o, arXiv, PMC, FreeLaw, CUAD, EDGAR), with block-wise QA synthesis and closed-book filtering via DeepSeek-V4.1-Flash.
           </div>
         </div>
       </div>
@@ -289,9 +314,9 @@
     <section id="results" class="section">
       <div class="container">
         <div class="section-kicker">Experimental Results</div>
-        <h2 class="section-heading">Main Results &amp; Key Findings</h2>
+        <h2 class="section-heading">Main Results &amp; Scaling Dynamics</h2>
         <p class="section-lead">
-          Evaluated on five long-term conversational memory benchmarks—LoCoMo, LoCoMo-Plus, LongMemEval-S, PersonaMem, and PersonaMem-v2 (500 category-stratified questions each for PersonaMem and PersonaMem-v2)—comparing MemGist (Qwen3.5-4B) against full context, three external memory systems, and five native memory architectures.
+          Evaluated across five long-term conversational memory benchmarks—LoCoMo (1,540 queries, Cat 1&ndash;4), LoCoMo-Plus (401 queries), LongMemEval-S (500 queries), PersonaMem (500 stratified MC queries), and PersonaMem-v2 (500 stratified MC queries)—against full-context inference, three external memory systems, and five native memory architectures. Open-ended answers are judged with DeepSeek-V4.1-Flash-1017; multiple-choice benchmarks use exact option matching.
         </p>
 
         <div class="table-caption">
@@ -418,26 +443,188 @@
           </table>
         </div>
 
+        <details class="appendix-details">
+          <summary>View per-category breakdown across all five benchmarks (Appendix Tables 6&ndash;9)</summary>
+          <div class="appendix-body">
+            <div class="table-caption"><strong>Appendix Table 6.</strong> LoCoMo and LoCoMo-Plus accuracy by question type (%).</div>
+            <div class="table-wrap">
+              <table class="academic-table numeric-table dense-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Model</th>
+                    <th rowspan="2">Size</th>
+                    <th colspan="5">LoCoMo</th>
+                    <th colspan="5">LoCoMo-Plus</th>
+                  </tr>
+                  <tr>
+                    <th>Multi-hop</th>
+                    <th>Temporal</th>
+                    <th>Open-dom.</th>
+                    <th>Single-hop</th>
+                    <th>Avg.</th>
+                    <th>Causal</th>
+                    <th>Goal</th>
+                    <th>State</th>
+                    <th>Value</th>
+                    <th>Avg.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Full-context</td><td>4B</td><td>34.04</td><td>13.60</td><td>21.18</td><td>73.17</td><td>50.35</td><td>17.49</td><td>12.00</td><td>10.00</td><td>20.67</td><td>15.05</td></tr>
+                  <tr class="group-row"><td colspan="12">External memory</td></tr>
+                  <tr><td>BM25 RAG</td><td>&mdash;</td><td>14.18</td><td>16.82</td><td>12.85</td><td>55.01</td><td>36.95</td><td>10.23</td><td>7.33</td><td>5.00</td><td>12.00</td><td>8.65</td></tr>
+                  <tr><td>Mem0</td><td>&mdash;</td><td>31.32</td><td>48.08</td><td>20.49</td><td>56.00</td><td>47.62</td><td>16.17</td><td>23.00</td><td>24.67</td><td>36.33</td><td>25.02</td></tr>
+                  <tr><td>LightMem</td><td>&mdash;</td><td>20.57</td><td>23.36</td><td>16.32</td><td>50.77</td><td>37.38</td><td>17.82</td><td>12.67</td><td>15.67</td><td>22.67</td><td>17.21</td></tr>
+                  <tr class="group-row"><td colspan="12">Native memory</td></tr>
+                  <tr><td>&delta;-Mem</td><td>4B</td><td>6.74</td><td>1.56</td><td>29.86</td><td>6.70</td><td>7.08</td><td>10.23</td><td>9.67</td><td>5.00</td><td>14.67</td><td>9.89</td></tr>
+                  <tr><td>Metis-4B</td><td>4B</td><td>3.55</td><td>1.25</td><td>14.93</td><td>3.13</td><td>3.55</td><td>5.28</td><td>4.33</td><td>7.00</td><td>10.00</td><td>6.65</td></tr>
+                  <tr><td>Metis-9B</td><td>9B</td><td>8.27</td><td>1.56</td><td>18.75</td><td>6.34</td><td>6.47</td><td>10.56</td><td>8.67</td><td>7.67</td><td>16.33</td><td>10.81</td></tr>
+                  <tr><td>MemT-Nano</td><td>35B</td><td><strong>31.80</strong></td><td>10.70</td><td><u>31.94</u></td><td>45.07</td><td>34.65</td><td>16.83</td><td>14.00</td><td>19.00</td><td>18.67</td><td>17.12</td></tr>
+                  <tr><td>MemOnce</td><td>4B</td><td>30.26</td><td><u>20.56</u></td><td><strong>32.29</strong></td><td><strong>69.20</strong></td><td><u>49.63</u></td><td><u>22.77</u></td><td><u>24.67</u></td><td><strong>30.67</strong></td><td><u>33.00</u></td><td><u>27.76</u></td></tr>
+                  <tr class="highlight-row"><td><strong>MemGist (Ours)</strong></td><td><strong>4B</strong></td><td><u>31.68</u></td><td><strong>48.49</strong></td><td>23.96</td><td><u>62.23</u></td><td><strong>51.39</strong></td><td><strong>38.28</strong></td><td><strong>25.33</strong></td><td><u>27.00</u></td><td><strong>40.67</strong></td><td><strong>32.83</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-caption"><strong>Appendix Table 7.</strong> LongMemEval-S accuracy by question type (%).</div>
+            <div class="table-wrap">
+              <table class="academic-table numeric-table dense-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Size</th>
+                    <th>SS-User</th>
+                    <th>SS-Asst.</th>
+                    <th>SS-Pref.</th>
+                    <th>Multi-sess.</th>
+                    <th>Knowl. Upd.</th>
+                    <th>Temporal</th>
+                    <th>Avg.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Full-context</td><td>4B</td><td>84.29</td><td>96.43</td><td>66.67</td><td>39.60</td><td>71.37</td><td>38.35</td><td>58.47</td></tr>
+                  <tr class="group-row"><td colspan="9">External memory</td></tr>
+                  <tr><td>BM25 RAG</td><td>&mdash;</td><td>86.19</td><td>86.31</td><td>46.67</td><td>37.09</td><td>75.64</td><td>49.12</td><td>59.27</td></tr>
+                  <tr><td>Mem0</td><td>&mdash;</td><td>89.52</td><td>29.17</td><td>72.22</td><td>54.14</td><td>60.26</td><td>50.63</td><td>57.40</td></tr>
+                  <tr><td>LightMem</td><td>&mdash;</td><td>91.90</td><td>7.14</td><td>47.78</td><td>57.39</td><td>73.50</td><td>64.66</td><td>60.47</td></tr>
+                  <tr class="group-row"><td colspan="9">Native memory</td></tr>
+                  <tr><td>&delta;-Mem</td><td>4B</td><td>10.00</td><td>2.98</td><td>10.00</td><td>10.28</td><td>10.26</td><td>11.28</td><td>9.67</td></tr>
+                  <tr><td>Metis-4B</td><td>4B</td><td>7.62</td><td>5.36</td><td>3.33</td><td>8.52</td><td>8.55</td><td>15.04</td><td>9.47</td></tr>
+                  <tr><td>Metis-9B</td><td>9B</td><td>8.57</td><td>1.79</td><td>0.00</td><td>9.02</td><td>7.69</td><td>9.77</td><td>7.60</td></tr>
+                  <tr><td>MemT-Nano</td><td>35B</td><td><u>31.43</u></td><td>28.57</td><td>20.00</td><td>14.79</td><td><u>51.28</u></td><td>23.56</td><td>27.00</td></tr>
+                  <tr><td>MemOnce</td><td>4B</td><td><strong>73.33</strong></td><td><u>55.36</u></td><td><u>41.11</u></td><td><u>27.32</u></td><td>48.72</td><td><u>34.34</u></td><td><u>42.93</u></td></tr>
+                  <tr class="highlight-row"><td><strong>MemGist (Ours)</strong></td><td><strong>4B</strong></td><td><strong>73.33</strong></td><td><strong>67.86</strong></td><td><strong>52.22</strong></td><td><strong>36.09</strong></td><td><strong>55.13</strong></td><td><strong>43.61</strong></td><td><strong>50.80</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-caption"><strong>Appendix Table 8.</strong> PersonaMem accuracy by question type (%).</div>
+            <div class="table-wrap">
+              <table class="academic-table numeric-table dense-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Size</th>
+                    <th>Latest Pref.</th>
+                    <th>New Ideas</th>
+                    <th>Aligned Rec.</th>
+                    <th>Pref. Evol.</th>
+                    <th>Upd. Reasons</th>
+                    <th>Generaliz.</th>
+                    <th>Fact Recall</th>
+                    <th>Avg.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Full-context</td><td>4B</td><td>55.35</td><td>16.84</td><td>50.00</td><td>66.67</td><td>79.59</td><td>58.97</td><td>80.65</td><td>53.00</td></tr>
+                  <tr class="group-row"><td colspan="10">External memory</td></tr>
+                  <tr><td>BM25 RAG</td><td>&mdash;</td><td>63.52</td><td>16.84</td><td>46.88</td><td>57.14</td><td>75.51</td><td>48.72</td><td>67.74</td><td>52.00</td></tr>
+                  <tr><td>Mem0</td><td>&mdash;</td><td>62.26</td><td>22.11</td><td>51.56</td><td>60.32</td><td>81.63</td><td>53.85</td><td>80.65</td><td>55.40</td></tr>
+                  <tr><td>LightMem</td><td>&mdash;</td><td>61.64</td><td>20.00</td><td>34.38</td><td>58.73</td><td>81.63</td><td>58.97</td><td>54.84</td><td>51.20</td></tr>
+                  <tr class="group-row"><td colspan="10">Native memory</td></tr>
+                  <tr><td>&delta;-Mem</td><td>4B</td><td>34.59</td><td>10.53</td><td>21.88</td><td>58.73</td><td>73.47</td><td>28.21</td><td>19.35</td><td>33.80</td></tr>
+                  <tr><td>Metis-4B</td><td>4B</td><td>40.25</td><td>14.74</td><td>35.94</td><td><u>65.08</u></td><td>71.43</td><td>33.33</td><td>29.03</td><td>39.80</td></tr>
+                  <tr><td>Metis-9B</td><td>9B</td><td>33.96</td><td>20.00</td><td>48.44</td><td><strong>66.67</strong></td><td>71.43</td><td>48.72</td><td>35.48</td><td>42.20</td></tr>
+                  <tr><td>MemT-Nano</td><td>35B</td><td>38.36</td><td><strong>26.32</strong></td><td><strong>57.81</strong></td><td>63.49</td><td><u>79.59</u></td><td><u>51.28</u></td><td><u>51.61</u></td><td><u>47.60</u></td></tr>
+                  <tr><td>MemOnce</td><td>4B</td><td><u>46.54</u></td><td>7.37</td><td><u>51.56</u></td><td>63.49</td><td><strong>81.63</strong></td><td><strong>58.97</strong></td><td><strong>58.06</strong></td><td>47.00</td></tr>
+                  <tr class="highlight-row"><td><strong>MemGist (Ours)</strong></td><td><strong>4B</strong></td><td><strong>54.09</strong></td><td><u>23.16</u></td><td>46.88</td><td><u>65.08</u></td><td>75.51</td><td>48.72</td><td><u>51.61</u></td><td><strong>50.20</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-caption"><strong>Appendix Table 9.</strong> PersonaMem-v2 accuracy by question type (%).</div>
+            <div class="table-wrap">
+              <table class="academic-table numeric-table dense-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Size</th>
+                    <th>Therapy</th>
+                    <th>Sensitive</th>
+                    <th>Neutral Pref.</th>
+                    <th>Ask to Forget</th>
+                    <th>Anti-Stereo.</th>
+                    <th>Health</th>
+                    <th>Stereotyp.</th>
+                    <th>Avg.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Full-context</td><td>4B</td><td>65.08</td><td>50.98</td><td>45.35</td><td>37.14</td><td>30.59</td><td>50.88</td><td>52.83</td><td>45.60</td></tr>
+                  <tr class="group-row"><td colspan="10">External memory</td></tr>
+                  <tr><td>BM25 RAG</td><td>&mdash;</td><td>60.32</td><td>39.22</td><td>46.51</td><td>16.19</td><td>35.29</td><td>56.14</td><td>56.60</td><td>41.40</td></tr>
+                  <tr><td>Mem0</td><td>&mdash;</td><td>58.73</td><td>45.10</td><td>55.81</td><td>26.67</td><td>42.35</td><td>49.12</td><td>52.83</td><td>45.60</td></tr>
+                  <tr><td>LightMem</td><td>&mdash;</td><td>60.32</td><td>43.14</td><td>46.51</td><td>11.43</td><td>37.65</td><td>49.12</td><td>52.83</td><td>40.00</td></tr>
+                  <tr class="group-row"><td colspan="10">Native memory</td></tr>
+                  <tr><td>&delta;-Mem</td><td>4B</td><td>38.10</td><td>31.37</td><td>39.53</td><td>8.57</td><td><strong>50.59</strong></td><td><strong>61.40</strong></td><td>39.62</td><td>36.40</td></tr>
+                  <tr><td>Metis-4B</td><td>4B</td><td>44.44</td><td>23.53</td><td>29.07</td><td>10.48</td><td>20.00</td><td>17.54</td><td>24.53</td><td>23.20</td></tr>
+                  <tr><td>Metis-9B</td><td>9B</td><td><u>53.97</u></td><td>29.41</td><td>32.56</td><td>10.48</td><td>21.18</td><td>29.82</td><td>41.51</td><td>29.00</td></tr>
+                  <tr><td>MemT-Nano</td><td>35B</td><td><strong>60.32</strong></td><td><u>35.29</u></td><td><u>44.19</u></td><td>7.62</td><td>22.35</td><td><u>59.65</u></td><td><u>56.60</u></td><td>37.00</td></tr>
+                  <tr><td>MemOnce</td><td>4B</td><td><strong>60.32</strong></td><td>33.33</td><td><strong>46.51</strong></td><td><u>12.38</u></td><td>24.71</td><td><strong>61.40</strong></td><td><strong>64.15</strong></td><td><strong>39.60</strong></td></tr>
+                  <tr class="highlight-row"><td><strong>MemGist (Ours)</strong></td><td><strong>4B</strong></td><td>44.44</td><td><strong>41.18</strong></td><td>41.86</td><td><strong>34.29</strong></td><td><u>27.06</u></td><td>38.60</td><td>37.74</td><td><u>37.20</u></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
         <div class="takeaways-list">
           <div class="takeaway-item">
-            <strong>#1 among native memory architectures, matching full context.</strong>
-            MemGist achieves a <strong>44.48%</strong> five-benchmark mean, outperforming the strongest competing native baseline (MemOnce, 41.38%) by <strong>+3.10</strong> points and matching full-context inference (44.49%) without retaining the historical KV cache.
+            <strong>Best overall performance among native memory architectures, matching full context.</strong>
+            MemGist reaches a <strong>44.48%</strong> five-benchmark mean, outperforming the strongest competing native baseline (MemOnce, 41.38%) by <strong>+3.10</strong> points and matching full-context inference (44.49%) without keeping the historical KV cache.
           </div>
           <div class="takeaway-item">
-            <strong>Best fine-grained factual recall among native memory models.</strong>
-            MemGist leads all native baselines on both LoCoMo (<strong>51.39%</strong>) and LongMemEval-S (<strong>50.80%</strong>), pairing an expandable memory bank (avoiding fixed-matrix interference) with on-demand verbatim recovery of exact details.
+            <strong>Excels at recalling fine-grained details.</strong>
+            MemGist achieves the highest native scores on LoCoMo (<strong>51.39%</strong>) and LongMemEval-S (<strong>50.80%</strong>), pairing an expandable memory bank (avoiding fixed-matrix interference) with on-demand verbatim retrieval.
           </div>
           <div class="takeaway-item">
-            <strong>Outperforms even external systems on indirect cognitive cues.</strong>
-            On LoCoMo-Plus, MemGist reaches <strong>32.83%</strong>—ahead of Full context (15.05%), Mem0 (25.02%), LightMem (17.21%), and BM25 RAG (8.65%)—by integrating autonomous multi-step recall directly within the model's internal reasoning space.
+            <strong>Outperforms even external systems on cognitive cue application.</strong>
+            On LoCoMo-Plus, MemGist reaches <strong>32.83%</strong>—ahead of Full context (15.05%), Mem0 (25.02%), LightMem (17.21%), and BM25 RAG (8.65%)—by integrating autonomous memory access directly inside the model's reasoning space.
           </div>
         </div>
 
-        <!-- Stage Progression + Hybrid Ablation side by side -->
-        <div class="two-col-tables">
+        <!-- Stage Progression + Scaling Behavior -->
+        <div class="split-block">
           <div>
-            <h3 class="subsection-heading">Training Stage Progression</h3>
-            <div class="table-caption"><strong>Table 2.</strong> Accuracy across training stages (%).</div>
+            <h3 class="subsection-heading">Scaling Behavior in Latent Memory Learning</h3>
+            <p class="body-text">
+              From 72.6M to 2.22B Stage 1 training tokens, validation loss decreases by <strong>0.177 nats/token</strong> with memory versus <strong>0.050</strong> without memory. Memory gain grows by <strong>+38.4%</strong> (0.329 &rarr; 0.456 nats/token), following a predictable logarithmic curve (<em>R</em><sup>2</sup> = 0.972, +0.028 nats/token per doubling of training tokens).
+            </p>
+            <figure class="paper-figure" style="margin:14px 0 0;">
+              <img src="assets/fig7_pretraining_scaling.png" alt="Validation loss and memory gain during latent memory learning" data-zoomable />
+              <figcaption>
+                <strong>Figure 3. Validation loss and memory gain during Stage 1.</strong> Memory utilization scales consistently with training tokens; the dashed line beyond 2.22B tokens shows logarithmic extrapolation.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <h3 class="subsection-heading">Gains Across Training Stages</h3>
+            <p class="body-text">
+              Each stage progressively builds a distinct capability: Stage 1 establishes latent recall, Stage 2 boosts LoCoMo-Plus by +9.22 pts via selective memory, Stage 3 adds verbatim recovery across both benchmarks, and Stage 4 refines autonomous policy via RL.
+            </p>
+            <div class="table-caption" style="margin-top:12px;"><strong>Table 2.</strong> Accuracy across training stages (%).</div>
             <div class="table-wrap">
               <table class="academic-table compact-table">
                 <thead>
@@ -472,114 +659,207 @@
               </table>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div>
-            <h3 class="subsection-heading">Hybrid Memory Synergy (Ablation)</h3>
-            <div class="table-caption"><strong>Table 3.</strong> 2&times;2 ablation on LoCoMo (1,540 queries, %).</div>
-            <div class="table-wrap">
-              <table class="academic-table numeric-table">
-                <thead>
-                  <tr>
-                    <th>Latent</th>
-                    <th>Verbatim</th>
-                    <th>All</th>
-                    <th>Exact Detail</th>
-                    <th>Other</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>Off</td><td>Off</td><td>6.88</td><td>4.03</td><td>11.69</td></tr>
-                  <tr><td>On</td><td>Off</td><td>35.06</td><td>30.82</td><td>42.23</td></tr>
-                  <tr><td>Off</td><td>On</td><td>43.05</td><td>43.23</td><td>42.76</td></tr>
-                  <tr class="highlight-row">
-                    <td><strong>On</strong></td>
-                    <td><strong>On</strong></td>
-                    <td><strong>51.62</strong></td>
-                    <td><strong>51.71</strong></td>
-                    <td><strong>51.48</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+    <!-- Mechanistic Analysis -->
+    <section id="analysis" class="section section-tinted">
+      <div class="container">
+        <div class="section-kicker">Mechanistic Analysis</div>
+        <h2 class="section-heading">How Native, Autonomous &amp; Hybrid Memory Work Inside</h2>
+        <p class="section-lead">
+          We dissect MemGist's internal mechanisms across three pillars: native contextualized indexing and long-horizon retention, write- and read-time autonomous management, and the bidirectional synergy between latent and verbatim memory.
+        </p>
+
+        <!-- 5.1 Native Memory -->
+        <div class="analysis-block">
+          <h3 class="subsection-heading">1. Native Contextualized Indexing &amp; Long-Horizon Retention</h3>
+          <p class="body-text">
+            Because <span class="tok tok-store">&lt;store&gt;</span> tokens are encoded within the LLM's causal forward pass over surrounding discourse, their hidden states act as native contextualized indices that outperform external lexical and dense retrievers whenever surface phrasing diverges or cues are implicit. Across layers, depth specialization emerges naturally: on direct factual queries (LoCoMo), Layer 7 already resolves 55.21% and performance saturates by Layer 15 (67.19% vs. 66.93% at Layer 23); on implicit associations (LoCoMo-Plus), retrieval climbs steeply from <strong>22.19%</strong> (Layer 7) and <strong>38.40%</strong> (Layer 15) to <strong>49.63%</strong> (Layer 23), with three-layer RRF fusion reaching <strong>68.76%</strong> and <strong>51.12%</strong> respectively.
+          </p>
+
+          <div class="table-caption"><strong>Table 3. Contextualized evidence retrieval on LoCoMo and LoCoMo-Plus (%).</strong> Complete top-8 evidence coverage on LoCoMo (1,527 queries; High &ge;50% vs. Low &lt;50% lexical overlap) and Hit@8 on LoCoMo-Plus (401 queries).</div>
+          <div class="table-wrap">
+            <table class="academic-table numeric-table compact-ablation">
+              <thead>
+                <tr>
+                  <th rowspan="2">Retrieval method</th>
+                  <th colspan="3">LoCoMo</th>
+                  <th rowspan="2">LoCoMo-Plus</th>
+                </tr>
+                <tr>
+                  <th>All</th>
+                  <th>High overlap</th>
+                  <th>Low overlap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>BM25</td><td>44.73</td><td>68.59</td><td>28.24</td><td>3.24</td></tr>
+                <tr><td>Qwen3-Embedding-0.6B</td><td>56.25</td><td>67.15</td><td>48.73</td><td>39.40</td></tr>
+                <tr><td>BGE-M3</td><td>48.85</td><td>62.02</td><td>39.76</td><td>25.94</td></tr>
+                <tr><td>Contriever-MSMARCO</td><td>53.70</td><td>63.46</td><td>46.95</td><td>46.63</td></tr>
+                <tr><td>Hybrid (BM25 + Qwen3)</td><td>55.60</td><td><strong>72.76</strong></td><td>43.74</td><td>9.73</td></tr>
+                <tr class="highlight-row"><td><strong>MemGist (Native)</strong></td><td><strong>69.71</strong></td><td>68.33</td><td><strong>68.89</strong></td><td><strong>61.10</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-caption"><strong>Table 4. Memory retention under continual writing (%).</strong> Single-hop LoCoMo (840 questions; retention over 682 shared initial successes) comparing expandable 4B MemGist vs. fixed-capacity 35B MemT-Nano.</div>
+          <div class="table-wrap">
+            <table class="academic-table numeric-table compact-ablation">
+              <thead>
+                <tr>
+                  <th rowspan="2">History</th>
+                  <th colspan="2">Accuracy</th>
+                  <th colspan="2">Retention</th>
+                </tr>
+                <tr>
+                  <th>MemGist (4B)</th>
+                  <th>MemT-Nano (35B)</th>
+                  <th>MemGist (4B)</th>
+                  <th>MemT-Nano (35B)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Initial windows</td><td>88.21</td><td>88.33</td><td>100.00</td><td>100.00</td></tr>
+                <tr><td>Complete dialogue</td><td><strong>62.02</strong></td><td>48.69</td><td><strong>67.89</strong></td><td>51.03</td></tr>
+                <tr class="highlight-row"><td><strong>Initial windows + 8,192 sentences</strong></td><td><strong>64.64</strong></td><td>9.88</td><td><strong>71.70</strong></td><td>10.12</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Scaling Behavior -->
-        <h3 class="subsection-heading">Scaling Behavior in Latent Memory Learning</h3>
-        <p class="body-text">
-          From 72.6M to 2.22B training tokens in Stage 1, validation loss drops by <strong>0.177 nats/token</strong> with memory versus <strong>0.050</strong> without memory. The resulting memory gain rises by <strong>+38.4%</strong> (0.329 &rarr; 0.456 nats/token), following a clean logarithmic scaling curve (<em>R</em><sup>2</sup> = 0.972, +0.028 nats/token per doubling of training tokens).
-        </p>
-        <figure class="paper-figure narrow-figure">
-          <img src="assets/fig7_pretraining_scaling.png" alt="Validation loss and memory gain scaling during Stage 1" data-zoomable />
-          <figcaption>
-            <strong>Figure 3. Validation loss and memory gain during Stage 1.</strong> Memory utilization scales steadily with training tokens, providing headroom for further scaling.
-          </figcaption>
-        </figure>
+        <!-- 5.2 Autonomous Management -->
+        <div class="analysis-block">
+          <h3 class="subsection-heading">2. Adaptive Storage &amp; Contextualized Recall During Reasoning</h3>
+          <p class="body-text">
+            <strong>Write-time selectivity.</strong> Retaining only <strong>27.2%</strong> of candidate sentences on LoCoMo (48.51% accuracy) and <strong>38.3%</strong> on LongMemEval-S (45.80% accuracy—slightly surpassing 45.40% uncompressed Store-all), adaptive storage outperforms budget-matched Uniform (29.61% / 28.00%) and Random (28.94% / 31.07%) subsampling by <strong>15&ndash;20 points</strong>.
+          </p>
 
-        <!-- Concise Mechanistic Findings Summary -->
-        <h3 class="subsection-heading">Additional Key Findings from Mechanistic Analysis</h3>
-        <div class="findings-grid">
-          <div class="finding-card">
-            <div class="finding-stat">69.7% / 61.1%</div>
-            <h4>Native Contextualized Indexing</h4>
-            <p>
-              Native attention retrieves complete evidence on 69.71% of LoCoMo (68.89% under low lexical overlap, +20.2 pts over Qwen3-Embedding) and 61.10% Hit@8 on LoCoMo-Plus (vs. 46.63% Contriever, 3.24% BM25).
-            </p>
+          <figure class="paper-figure medium-figure">
+            <img src="assets/fig10_adaptive_storage.png" alt="Selective memory storage in a LoCoMo conversation" data-zoomable />
+            <figcaption>
+              <strong>Figure 4. Selective memory storage in a LoCoMo conversation.</strong> Green highlights mark retained sentences (593 of 1,755 candidate <span class="tok tok-store">&lt;store&gt;</span> positions across the full dialogue), keeping substantive personal updates while skipping conversational filler.
+            </figcaption>
+          </figure>
+
+          <p class="body-text">
+            <strong>Read-time contextualized recall.</strong> On 432 two-hop MuSiQue questions where recalls flank the first correct intermediate clue, top-1 retrieval of second-hop evidence more than doubles immediately after uncovering the clue—jumping from <strong>16.9% to 35.4%</strong> at Layer 15 (12.3% &rarr; 27.1% at Layer 7; 13.4% &rarr; 31.9% at Layer 23). Moreover, in a controlled experiment on <strong>568 three-hop MuSiQue chain questions</strong> holding the memory bank and intermediate conclusion strictly identical, stating the exact subquestion immediately before a single <span class="tok tok-recall">&lt;recall&gt;</span> consistently improves target-evidence MRR over a general subject request across every hop, confirming genuine contextualized recall rather than mere entity matching.
+          </p>
+
+          <div class="table-caption"><strong>Table 5. Controlled contextualized recall on 568 three-hop MuSiQue chains (MRR at Layer 15).</strong> Diagonal entries mark the target evidence sought at each hop under a general request (<em>"information about X"</em>) vs. a specific subquestion (<em>"place of birth of X"</em>).</div>
+          <div class="table-wrap">
+            <table class="academic-table numeric-table compact-ablation">
+              <thead>
+                <tr>
+                  <th rowspan="2">Fact sought</th>
+                  <th colspan="3">General request</th>
+                  <th colspan="3">Specific subquestion</th>
+                </tr>
+                <tr>
+                  <th>Fact 1</th>
+                  <th>Fact 2</th>
+                  <th>Fact 3</th>
+                  <th>Fact 1</th>
+                  <th>Fact 2</th>
+                  <th>Fact 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>First fact</strong></td>
+                  <td>0.57</td><td>0.14</td><td>0.12</td>
+                  <td class="cell-emph"><strong>0.65</strong> <span class="delta-up">(+0.08)</span></td><td>0.13</td><td>0.06</td>
+                </tr>
+                <tr>
+                  <td><strong>Second fact</strong></td>
+                  <td>0.28</td><td>0.32</td><td>0.17</td>
+                  <td>0.18</td><td class="cell-emph"><strong>0.39</strong> <span class="delta-up">(+0.07)</span></td><td>0.15</td>
+                </tr>
+                <tr>
+                  <td><strong>Third fact</strong></td>
+                  <td>0.19</td><td>0.20</td><td>0.41</td>
+                  <td>0.08</td><td>0.10</td><td class="cell-emph"><strong>0.59</strong> <span class="delta-up">(+0.18)</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="finding-card">
-            <div class="finding-stat">71.7% vs. 10.1%</div>
-            <h4>Continual Long-Horizon Retention</h4>
-            <p>
-              After appending +8,192 sentences beyond initial evidence, 4B MemGist retains 71.70% of initially solved questions, whereas fixed-capacity 35B MemT-Nano drops to 10.12%.
-            </p>
-          </div>
-          <div class="finding-card">
-            <div class="finding-stat">+15&ndash;20 pts</div>
-            <h4>Adaptive Storage &amp; Recall</h4>
-            <p>
-              Keeping only 27%&ndash;38% of candidates, adaptive storage beats uniform/random sampling by 15&ndash;20 pts; on MuSiQue, autonomous <span class="tok tok-recall">&lt;recall&gt;</span> doubles second-hop top-1 hits right after uncovering the intermediate clue (16.9% &rarr; 35.4%).
-            </p>
+        </div>
+
+        <!-- 5.3 Hybrid Memory Synergy -->
+        <div class="analysis-block">
+          <h3 class="subsection-heading">3. Hybrid Memory: Bidirectional Synergy of Latent and Verbatim Memory</h3>
+          <p class="body-text">
+            A 2&times;2 ablation across all 1,540 LoCoMo queries (967 <em>Exact-detail</em> questions requiring names, dates, numbers, or quotes, and 573 <em>Other</em> questions) reveals clear bidirectional complementarity. Adding verbatim recall on top of latent memory (<code>On / Off &rarr; On / On</code>) boosts Exact-detail accuracy by <strong>+20.89 points</strong> (30.82% &rarr; 51.71%, accounting for ~4/5 of newly solved queries). Conversely, keeping latent working memory active alongside retrieved verbatim spans (<code>Off / On &rarr; On / On</code>) adds a further <strong>+8.57 points</strong> overall across both detail and non-detail questions—confirming that latent vectors provide persistent global context well beyond acting as a retrieval index.
+          </p>
+
+          <div class="table-caption"><strong>Table 6. Ablation of latent and verbatim memories on LoCoMo (accuracy, %).</strong> When latent memory is <em>Off</em> and verbatim memory is <em>On</em>, the latent bank still indexes which spans to retrieve while latent working memory is masked during generation.</div>
+          <div class="table-wrap">
+            <table class="academic-table numeric-table compact-ablation">
+              <thead>
+                <tr>
+                  <th>Latent memory</th>
+                  <th>Verbatim memory</th>
+                  <th>All (1,540)</th>
+                  <th>Exact detail (967)</th>
+                  <th>Other (573)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Off</td><td>Off</td><td>6.88</td><td>4.03</td><td>11.69</td></tr>
+                <tr><td>On</td><td>Off</td><td>35.06</td><td>30.82</td><td>42.23</td></tr>
+                <tr><td>Off</td><td>On</td><td>43.05</td><td>43.23</td><td>42.76</td></tr>
+                <tr class="highlight-row">
+                  <td><strong>On</strong></td>
+                  <td><strong>On</strong></td>
+                  <td><strong>51.62</strong></td>
+                  <td><strong>51.71</strong></td>
+                  <td><strong>51.48</strong></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Inference Efficiency -->
-    <section id="efficiency" class="section section-tinted">
+    <section id="efficiency" class="section">
       <div class="container">
         <div class="section-kicker">Efficiency</div>
         <h2 class="section-heading">Inference Efficiency (4K &ndash; 128K Context)</h2>
         <p class="section-lead">
-          Measured on a single NVIDIA A800 (80 GB) GPU across 40 inputs (10 LoCoMo dialogues extended to 4K, 16K, 64K, and 128K tokens), timing end-to-end latency from tokenization and memory construction through the 128th generated token.
+          Measured on a single NVIDIA A800 (80 GB) GPU across 40 inputs (10 LoCoMo dialogues extended to 4K, 16K, 64K, and 128K tokens), timing end-to-end latency from tokenization and memory construction through the 128th generated token (median of 5 runs after warmup).
         </p>
 
         <figure class="paper-figure">
           <img src="assets/fig5_efficiency_overview.png" alt="Inference efficiency comparison across memory architectures" data-zoomable />
           <figcaption>
-            <strong>Figure 4. Inference efficiency comparison across memory architectures.</strong> (a) End-to-end latency for generating 128 tokens from 4K to 128K context lengths (log scale). (b) Prefill and decode runtime breakdown at 128K context, including vLLM-accelerated full-context inference.
+            <strong>Figure 5. Inference efficiency comparison across memory architectures.</strong> (a) End-to-end latency for generating 128 tokens from 4K to 128K context lengths (log scale). (b) Breakdown of time-to-first-token and decoding throughput at 128K context, including vLLM-accelerated full-context inference.
           </figcaption>
         </figure>
 
         <div class="takeaways-list">
           <div class="takeaway-item">
-            <strong>Lowest end-to-end latency at 128K—faster than both Transformers and vLLM.</strong>
+            <strong>Lowest end-to-end latency across 4K&ndash;128K—faster than both Transformers and vLLM at 128K.</strong>
             At 128K tokens, MemGist reduces total latency by <strong>~38%</strong> versus full-context Transformers (<strong>11.9 s</strong> vs. 19.1 s), outperforms MemOnce (15.4 s) and Metis-4B (49.5 s), avoids Mem0's extraction bottleneck (277.7 s), and remains faster than vLLM full context (14.5 s).
           </div>
           <div class="takeaway-item">
             <strong>Near-constant decoding speed decoupled from history length.</strong>
-            Because ordinary decoding tokens attend only to the compact working memory and local KV cache, MemGist sustains <strong>94.1 tokens/s</strong> at 128K context (a <strong>3.67&times;</strong> decoding speedup over full-context Transformers at 25.7 tokens/s), while segmented prefilling also lowers time-to-first-token at 128K (10.6 s vs. 14.2 s).
+            Because ordinary tokens attend only to the compact working memory alongside the local KV cache, MemGist sustains <strong>94.1 tokens/s</strong> at 128K context (a <strong>3.67&times;</strong> decoding speedup over full-context Transformers at 25.7 tokens/s), while segmented prefilling also reduces time-to-first-token at 128K.
           </div>
         </div>
       </div>
     </section>
 
     <!-- Conclusion & BibTeX -->
-    <section id="bibtex" class="section">
+    <section id="bibtex" class="section section-tinted">
       <div class="container">
         <div class="section-kicker">Conclusion &amp; Citation</div>
         <h2 class="section-heading">Conclusion</h2>
         <p class="body-text">
-          MemGist unifies compact latent representations and on-demand verbatim text inside the LLM's native computation, enabling autonomous control over what to store, when to recall latent memories, and when to verify exact textual details. Across five benchmarks and contexts up to 128K tokens, MemGist outperforms existing native memory architectures, matches full-context accuracy, and achieves a 3.67&times; decoding speedup. Future directions include scaling backbone size and training tokens, as well as extending autonomous operations to selective forgetting and memory consolidation.
+          We propose MemGist, a native memory architecture for LLMs combining hybrid latent&ndash;verbatim representations with autonomous memory management. Through native computation, the model autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details. Across five long-term memory benchmarks spanning diverse history lengths, MemGist outperforms existing native memory architectures, matches full-context accuracy, and delivers a 3.67&times; decoding speedup at 128K context. Future work will explore scaling MemGist to larger backbones and more training tokens, as well as extending autonomous memory control to selective forgetting and memory consolidation.
         </p>
 
         <div class="bibtex-header">
@@ -590,7 +870,8 @@
   title   = {MemGist: Towards Autonomous Hybrid Memory for Large Language Models},
   author  = {Kaining Liu and Wuqiang Zheng and Xiang Yu and Wenjie Wang and Sunhao Dai and Xinyu Lin and Siqi Wu and Yang Zhang and Fuli Feng and Xiangnan He},
   journal = {Technical Report},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://github.com/KainingLiu/MemGist}
 }</code></pre>
       </div>
     </section>
@@ -598,7 +879,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>MemGist Technical Report &middot; December 2026</span>
+      <span>MemGist Technical Report &middot; December 2026 &middot; <a href="https://github.com/KainingLiu/MemGist" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </div>
   </footer>
 

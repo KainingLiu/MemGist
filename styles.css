@@ -179,9 +179,26 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 18px;
-  margin: 0 0 24px;
+  margin: 0 0 6px;
   font-size: 13px;
   color: var(--ink-subtle);
+}
+
+.paper-correspondence {
+  text-align: center;
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--ink-subtle);
+}
+
+.paper-correspondence a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.paper-correspondence a:hover {
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 .action-links {
@@ -594,6 +611,73 @@ body {
   color: var(--navy);
 }
 
+.academic-table td.cell-emph {
+  background: var(--blue-soft);
+  color: var(--navy);
+}
+
+.dense-table {
+  font-size: 13px;
+}
+
+.dense-table th,
+.dense-table td {
+  padding: 7px 8px;
+}
+
+/* --- Training Setup Strip & Collapsible Appendix --- */
+.setup-strip {
+  display: grid;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.setup-strip strong {
+  color: var(--ink);
+}
+
+.setup-strip code {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--bg-tint);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--navy);
+}
+
+.appendix-details {
+  margin: 10px 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-tint);
+}
+
+.appendix-details summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  user-select: none;
+}
+
+.appendix-details summary:hover {
+  color: var(--blue);
+}
+
+.appendix-body {
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
 .math-cell {
   font-family: 'STIX Two Text', 'Cambria Math', Georgia, serif;
   font-size: 15px;
@@ -805,6 +889,13 @@ body {
   color: var(--ink-muted);
 }
 
+.arch-grid > *,
+.split-block > *,
+.two-col-tables > *,
+.two-col-figures > * {
+  min-width: 0;
+}
+
 /* --- Responsive --- */
 @media (max-width: 860px) {
   .metrics-grid,
@@ -812,6 +903,7 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
   .arch-grid,
+  .split-block,
   .two-col-figures,
   .two-col-tables,
   .findings-grid {
