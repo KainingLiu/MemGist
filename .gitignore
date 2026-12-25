@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.pdf
+*.tex
+*.bib
+*.sty
+*.aux
+*.log
+*.zip
+*.pptx
