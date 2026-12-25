@@ -1,9 +1,9 @@
 # MemGist: Towards Autonomous Hybrid Memory for Large Language Models
 
 <p align="center">
-  <strong>Kaining Liu</strong><sup>1,*</sup> &nbsp;
-  <strong>Wuqiang Zheng</strong><sup>2,*</sup> &nbsp;
-  <strong>Xiang Yu</strong><sup>1,*</sup> &nbsp;
+  <strong>Kaining Liu</strong><sup>1</sup> &nbsp;
+  <strong>Wuqiang Zheng</strong><sup>2</sup> &nbsp;
+  <strong>Xiang Yu</strong><sup>1</sup> &nbsp;
   <strong>Wenjie Wang</strong><sup>1,&dagger;</sup> &nbsp;
   <strong>Sunhao Dai</strong><sup>3,&dagger;</sup><br>
   <strong>Xinyu Lin</strong><sup>4</sup> &nbsp;
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <sub><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding authors: <code>wenjiewang96@gmail.com</code>, <code>sunhaodai@ruc.edu.cn</code>, <code>xiangnanhe@gmail.com</code></sub>
+  <sub><sup>&dagger;</sup>Corresponding authors: <code>wenjiewang96@gmail.com</code>, <code>sunhaodai@ruc.edu.cn</code>, <code>xiangnanhe@gmail.com</code></sub>
 </p>
 
 <p align="center">
