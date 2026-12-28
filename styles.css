@@ -541,7 +541,8 @@ body {
 
 /* --- Academic Tables --- */
 .table-caption {
-  margin: 20px 0 8px;
+  margin: 20px auto 8px;
+  text-align: center;
   font-size: 14px;
   color: var(--ink-muted);
 }
@@ -558,6 +559,7 @@ body {
 
 .academic-table {
   width: 100%;
+  margin-inline: auto;
   border-collapse: collapse;
   font-size: 14px;
   background: var(--bg);
@@ -586,7 +588,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.compact-ablation {
+.compact-ablation,
+.analysis-block .table-caption {
   max-width: 720px;
 }
 
