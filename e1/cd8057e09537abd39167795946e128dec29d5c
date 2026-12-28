@@ -1,0 +1,21 @@
+index.html
+  s_386e368ff05a6a::t_768b759f318d18 11-13,16-35,59
+styles.css
+  s_386e368ff05a6a::t_07d4c99bbba98f 8,10-26,81,105-106,120,132,135-136,203,239-241,245-246,251-252,276,285,309,311,344,375-376,441,448,483,491,516,526,611,616-617,621-622,657,672,677,714,724,800,813,880,888
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "e1cd8057e09537abd39167795946e128dec29d5c",
+  "prompts": {},
+  "sessions": {
+    "s_386e368ff05a6a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbac-ab9d-7283-92e5-2299694a83b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Chuming <chuming@U-WV9435VQ-2037.local>"
+    }
+  }
+}
