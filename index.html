@@ -8,10 +8,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163566'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23706ba9'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=paper-1" />
+  <style>img[data-zoomable], #lightbox-img { filter: url(#paper-colors); }</style>
 </head>
 <body>
+  <!-- Recolor the on-page charts and their zoom views without changing source images.
+       Preserve neutral tones and separate the blue and green series. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="paper-colors" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" result="warm" values="
+          .65 .35 0 0 0
+          .02 .93 .05 0 0
+          .23 .55 .22 0 0
+          0 0 0 1 0"/>
+        <feColorMatrix in="SourceGraphic" result="blueExcess" values="
+          0 -.4 .4 0 0
+          0 0 0 0 0
+          0 -.5 .5 0 0
+          0 0 0 1 0"/>
+        <feComposite in="warm" in2="blueExcess" operator="arithmetic" k2="1" k3="1"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- Minimal Sticky Navigation -->
   <header class="site-nav">
@@ -35,7 +56,7 @@
     <section class="hero">
       <div class="container">
         <div class="paper-meta-tag">Technical Report &middot; December 2026</div>
-        <h1 class="paper-title">MemGist: Towards Autonomous Hybrid Memory for Large Language Models</h1>
+        <h1 class="paper-title"><span>MemGist:</span> Towards Autonomous Hybrid Memory for Large Language Models</h1>
 
         <div class="paper-authors">
           <div class="author-row">
