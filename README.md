@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <sub><sup>&dagger;</sup>Corresponding authors: <code>wenjiewang96@gmail.com</code>, <code>sunhaodai@ruc.edu.cn</code>, <code>xiangnanhe@gmail.com</code></sub>
+  <sub><sup>&dagger;</sup>Corresponding authors: <code>wenjiewang96@gmail.com</code>, <code>sunhaodai@gmail.com</code>, <code>xiangnanhe@gmail.com</code></sub>
 </p>
 
 <p align="center">
