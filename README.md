@@ -26,7 +26,8 @@
 
 <p align="center">
   <a href="https://kainingliu.com/MemGist/"><img src="https://img.shields.io/badge/Project_Page-MemGist-1e56b0?style=flat-square" alt="Project Page"></a>
-  <a href="https://kainingliu.com/MemGist/MemGist.pdf"><img src="https://img.shields.io/badge/Paper-PDF-006e71?style=flat-square" alt="Paper (PDF)"></a>
+  <a href="https://arxiv.org/abs/2612.45943"><img src="https://img.shields.io/badge/arXiv-2612.45943-b31b1b?style=flat-square" alt="arXiv:2612.45943"></a>
+  <a href="https://arxiv.org/pdf/2612.45943"><img src="https://img.shields.io/badge/Paper-PDF-006e71?style=flat-square" alt="Paper (PDF)"></a>
   <img src="https://img.shields.io/badge/Backbone-Qwen3.5--4B-6b3fa0?style=flat-square" alt="Backbone Qwen3.5-4B">
   <img src="https://img.shields.io/badge/Code_%26_Checkpoints-Coming_Soon-b45309?style=flat-square" alt="Code & Checkpoints Coming Soon">
 </p>
@@ -37,11 +38,11 @@
 
 ## Overview
 
-**MemGist** is a native memory architecture for large language models featuring **hybrid memory representations** and **autonomous memory management**. Instead of relying on external retrieval pipelines or lossy fixed-size latent matrices, MemGist integrates memory storage, latent recall, and on-demand verbatim lookup directly into the LLM's own forward computation:
+**MemGist** is a native memory architecture for large language models. It pairs compact latent representations with their original text. The model decides what to store, when to recall a memory and when to retrieve the exact wording. At 128K tokens, it decodes **3.66×** as fast as the full KV cache baseline (94.1 vs. 25.7 tokens/s).
 
 - **Native Hybrid Memory.** During prefilling, MemGist encodes historical context into the contextualized hidden states of selected `<store>` tokens at Layers **7, 15, and 23** of `Qwen3.5-4B`. These latent states serve both as compact working representations on GPU and as *contextualized native indices* paired with off-GPU verbatim text spans.
 - **Native Autonomous Memory Management.** Through dedicated memory tokens (`<store>`, `<recall>`, and `<recall>{...}`), the model autonomously decides what to retain before seeing future queries, when to recall latent memories into working memory during reasoning, and when to fetch exact verbatim spans via multi-layer weighted Reciprocal Rank Fusion (RRF).
-- **Self-Guided Progressive Training.** Without manual memory-level annotations, a four-stage curriculum progressively teaches **(1) Latent Memory Learning**, **(2) Adaptive Memory Learning** (Gumbel-Sigmoid storage gates, soft-to-hard recall annealing, and uncertainty/deficit-guided `<recall>` supervision), **(3) Hybrid Memory Learning** (teacher-guided verbatim retrieval), and **(4) Autonomous Memory Policy Learning** (online GRPO).
+- **Self-Guided Progressive Training.** Without manual memory-level annotations, a four-stage curriculum progressively teaches **(1) Latent Memory Learning**, **(2) Adaptive Memory Learning** (Gumbel-Sigmoid storage gates, soft-to-hard recall annealing, and uncertainty/deficit-guided `<recall>` supervision), **(3) Hybrid Memory Learning** (teacher-guided verbatim retrieval), and **(4) Autonomous Memory Policy Learning** (online GRPO with budgets for latent recalls, verbatim retrievals and reasoning tokens).
 
 ## Architecture
 
@@ -61,7 +62,7 @@ Stages 1 and 2 use 67,912 distinct histories totaling 1.28 billion tokens. Stage
 
 ## Main Results
 
-Answer accuracy (%) across five long-term conversational memory benchmarks (LoCoMo Cat 1–4, LoCoMo-Plus, LongMemEval-S, PersonaMem, and PersonaMem-v2). Open-ended benchmarks are graded with DeepSeek-V4.1-Flash-1017; PersonaMem and PersonaMem-v2 evaluate 500 category-stratified multiple-choice questions by exact option matching. Among native memory architectures, **bold** marks the best score and *italic* marks the second best.
+Table 1 reports answer accuracy (%) across five long-term conversational memory benchmarks (LoCoMo Cat 1–4, LoCoMo-Plus, LongMemEval-S, PersonaMem, and PersonaMem-v2). DeepSeek-V4.1-Flash-1017 grades open-ended answers. PersonaMem and PersonaMem-v2 each use exact option matching on 500 category-stratified multiple-choice questions. MemGist uses up to 3,584 reasoning tokens and 512 answer tokens. Baselines use their default direct-answer settings. Among native memory architectures, **bold** marks the best score and *italic* marks the second best.
 
 | System | Size | LoCoMo | LoCoMo-Plus | LongMemEval-S | PersonaMem | PersonaMem-v2 | Mean |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -78,7 +79,8 @@ Answer accuracy (%) across five long-term conversational memory benchmarks (LoCo
 | MemOnce | 4B | *49.63* | *27.76* | *42.93* | 47.00 | **39.60** | *41.38* |
 | **MemGist (Ours)** | **4B** | **51.39** | **32.83** | **50.80** | **50.20** | *37.00* | **44.44** |
 
-- **#1 Native Memory, Matching Full Context:** MemGist achieves a **44.44%** 5-benchmark mean (+3.06 pts over MemOnce), matching full-context inference (44.49%) without retaining the historical KV cache.
+- **Main evaluation.** MemGist leads native memory methods on four of five benchmarks, averaging **44.44%** (+3.06 percentage points over MemOnce). Full context scores 44.49% with thinking disabled.
+- **Matched reasoning budgets.** With thinking enabled and the same token limits for all models in [Appendix Table 11](https://arxiv.org/pdf/2612.45943#page=30), MemGist still leads native memory methods at **44.44%**, followed by MemOnce at 42.47%. Full context reaches 51.16%.
 - **Cognitive Cue Application:** On LoCoMo-Plus, MemGist (**32.83%**) outperforms both full context (15.05%) and all external memory baselines (Mem0 25.02%, LightMem 17.21%, BM25 RAG 8.65%).
 
 ## Inference Efficiency (4K–128K Context)
@@ -90,15 +92,16 @@ Answer accuracy (%) across five long-term conversational memory benchmarks (LoCo
 Measured on a single NVIDIA A800 (80 GB) GPU (median over 5 runs after warmup, end-to-end through the 128th generated token):
 
 - **38% Lower End-to-End Latency at 128K:** **11.9 s** vs. 19.1 s for full-context Transformers, 15.4 s for MemOnce, 49.5 s for Metis-4B, 277.7 s for Mem0, and **14.5 s** for vLLM full-context inference.
-- **3.66&times; Decoding Speedup at 128K:** Sustains **94.1 tokens/s** vs. 25.7 tokens/s for full-context Transformers and 27.3 tokens/s for MemOnce, as ordinary tokens attend only to compact working memory and local KV cache.
+- **Decoding throughput at 128K.** MemGist sustains **94.1 tokens/s** vs. 25.7 tokens/s for full-context Transformers, 27.3 tokens/s for MemOnce and 91.0 tokens/s for full-context vLLM.
 
 ## Key Mechanistic Findings
 
 - **Predictable Scaling in Stage 1:** From 72.6M to 2.22B training tokens, latent memory gain grows by **+38.4%** (0.329 &rarr; 0.456 nats/token), fitting a logarithmic curve ($R^2 = 0.972$, +0.028 nats/token per doubling).
 - **Contextualized retrieval.** MemGist retrieves all required evidence in the top eight utterances for **68.89%** of LoCoMo questions and **68.33%** of low-overlap questions. On LoCoMo-Plus, layers 7, 15 and 23 achieve 43.89%, 57.11% and 56.61% Hit@8 individually. Combined, they reach **61.10%**.
 - **Long-term retention.** After an average of 159K additional tokens, MemGist retains **71.70%** of the 682 initial successes shared with MemT-Nano, which retains **10.12%**.
-- **Adaptive Storage & Contextualized On-Demand Recall:** Retaining only 27.2% of candidates on LoCoMo and 38.3% on LongMemEval-S beats budget-matched uniform/random subsampling by **15–20 points**. On MuSiQue, autonomous `<recall>` more than doubles second-hop top-1 hits right after uncovering the intermediate clue (**16.9% &rarr; 35.4%** at Layer 15), and in controlled three-hop tests, specifying the exact subquestion raises target-evidence MRR across all hops (**0.57 &rarr; 0.65**, **0.32 &rarr; 0.39**, **0.41 &rarr; 0.59**).
-- **Bidirectional Latent–Verbatim Synergy:** In a separate LoCoMo ablation (1,540 queries), adding verbatim recall raises Exact-detail accuracy by **+20.89 pts** (30.82% &rarr; 51.71%), while keeping latent working memory active alongside verbatim spans adds **+8.57 pts** overall (43.05% &rarr; 51.62%).
+- **Adaptive storage.** In the [storage experiment](https://arxiv.org/pdf/2612.45943#page=16), MemGist keeps **21.92%** of candidate memory pairs on LoCoMo and **27.04%** on LongMemEval-S, achieving 51.69% and 50.80% accuracy. At the same storage budget, it beats uniform and random sampling by **20.80–24.33 percentage points**. Storing every pair yields 54.03% and 55.40% accuracy, respectively.
+- **Recall during reasoning.** On 432 two-hop MuSiQue questions, Layer 15 Recall@1 for second-hop evidence rises from **16.9% to 35.4%** around the first correct intermediate answer. In a controlled test on 568 three-hop questions, a specific subquestion improves target-evidence MRR at each hop (0.57 to 0.65, 0.32 to 0.39, and 0.41 to 0.59).
+- **Latent memory and verbatim retrieval.** In a LoCoMo ablation with one judgment per response (1,540 queries), adding verbatim retrieval raises accuracy on exact details by **20.89 points** (30.82% to 51.71%). Keeping latent working memory active alongside retrieved text improves overall accuracy by **8.57 points** (43.05% to 51.62%).
 
 <p align="center">
   <img src="assets/fig7_pretraining_scaling.png" alt="Validation loss and memory gain scaling during Stage 1" width="76%">
@@ -116,12 +119,17 @@ python3 -m http.server 8000
 
 ## Citation
 
+If you use MemGist in your research, please cite [our paper on arXiv](https://arxiv.org/abs/2612.45943) (submitted 29 December 2026). A [local copy of v1](MemGist.pdf) is also available.
+
 ```bibtex
-@article{liu2026memgist,
-  title   = {MemGist: Towards Autonomous Hybrid Memory for Large Language Models},
-  author  = {Kaining Liu and Wuqiang Zheng and Xiang Yu and Wenjie Wang and Sunhao Dai and Xinyu Lin and Siqi Wu and Yang Zhang and Fuli Feng and Xiangnan He},
-  journal = {Technical Report},
-  year    = {2026},
-  url     = {https://kainingliu.com/MemGist/MemGist.pdf}
+@misc{liu2026memgistautonomoushybridmemory,
+  title={MemGist: Towards Autonomous Hybrid Memory for Large Language Models},
+  author={Kaining Liu and Wuqiang Zheng and Xiang Yu and Wenjie Wang and Sunhao Dai and
+          Xinyu Lin and Siqi Wu and Yang Zhang and Fuli Feng and Xiangnan He},
+  year={2026},
+  eprint={2612.45943},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2612.45943},
 }
 ```

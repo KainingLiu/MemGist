@@ -116,9 +116,22 @@ body {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--sage);
   margin-bottom: 12px;
+}
+
+.paper-meta-tag a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.paper-meta-tag a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.paper-meta-tag time {
+  white-space: nowrap;
 }
 
 .paper-title {
@@ -251,7 +264,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 16px;
+  padding: 8px 13px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
@@ -805,6 +818,8 @@ body {
 
 .bibtex-box {
   margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 16px 20px;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -938,6 +953,19 @@ body {
 }
 
 /* --- Responsive --- */
+@media (min-width: 561px) and (max-width: 959px) {
+  .action-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 620px;
+    margin-inline: auto;
+  }
+  .action-links .btn {
+    justify-content: center;
+    padding-inline: 6px;
+  }
+}
+
 @media (max-width: 860px) {
   .metrics-grid,
   .stages-grid {
