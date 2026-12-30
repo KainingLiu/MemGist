@@ -164,21 +164,9 @@ body {
   row-gap: 2px;
 }
 
-.author-home,
-.author-email {
+.author-home {
   color: var(--clay);
   text-decoration: none;
-}
-
-.author-email {
-  display: inline-flex;
-  vertical-align: middle;
-  padding: 4px;
-  border-radius: 4px;
-}
-
-.author-email:is(:hover, :focus-visible) {
-  background: var(--clay-soft);
 }
 
 .paper-authors sup,
@@ -232,19 +220,11 @@ body {
 .project-contact {
   display: block;
   margin-top: 4px;
-  color: var(--ink-muted);
 }
 
-.project-contact strong {
-  font-weight: 600;
-  color: var(--heading);
-}
-
-.project-contact a,
 .paper-correspondence a:is(:hover, :focus-visible) {
   color: var(--clay);
 }
-
 
 .author-home:is(:hover, :focus-visible),
 .paper-correspondence a:is(:hover, :focus-visible) {
