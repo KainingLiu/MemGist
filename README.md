@@ -28,7 +28,6 @@
   <a href="https://kainingliu.com/MemGist/"><img src="https://img.shields.io/badge/Project_Page-MemGist-1e56b0?style=flat-square" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2612.45943"><img src="https://img.shields.io/badge/arXiv-2612.45943-b31b1b?style=flat-square" alt="arXiv:2612.45943"></a>
   <a href="https://arxiv.org/pdf/2612.45943"><img src="https://img.shields.io/badge/Paper-PDF-006e71?style=flat-square" alt="Paper (PDF)"></a>
-  <img src="https://img.shields.io/badge/Backbone-Qwen3.5--4B-6b3fa0?style=flat-square" alt="Backbone Qwen3.5-4B">
   <img src="https://img.shields.io/badge/Code_%26_Checkpoints-Coming_Soon-b45309?style=flat-square" alt="Code & Checkpoints Coming Soon">
 </p>
 
