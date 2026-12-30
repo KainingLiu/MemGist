@@ -283,6 +283,15 @@ body {
   flex-shrink: 0;
 }
 
+.hf-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.hf-short {
+  display: none;
+}
+
 .btn:hover {
   border-color: var(--clay);
   color: var(--clay);
@@ -987,7 +996,13 @@ body {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 590px) {
+  .hf-name {
+    display: none;
+  }
+  .hf-short {
+    display: inline;
+  }
   .action-links {
     gap: 6px;
   }
@@ -997,8 +1012,15 @@ body {
   }
 }
 
-@media (max-width: 369px) {
-  .action-links .btn svg {
+@media (max-width: 435px) {
+  .action-links .btn svg,
+  .hf-icon {
     display: none;
+  }
+}
+
+@media (max-width: 349px) {
+  .action-links .btn {
+    padding-inline: 6px;
   }
 }
